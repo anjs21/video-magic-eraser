@@ -1,0 +1,2 @@
+max_resolution: 480 # Maximum height resolution for video processing
+max_length: 2       # Maximum length of output video in seconds

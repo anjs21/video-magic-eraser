@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+# We will install torch separately to ensure we get the correct CUDA version
+torch>=2.5.1
+torchvision>=0.20.1
+torchaudio
+opencv-python
+numpy
+moviepy
+imageio
+tqdm
+scipy
+gdown
+pyyaml

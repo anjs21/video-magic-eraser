@@ -278,6 +278,16 @@ export default function VideoEditor({ videoUrl, onReset }: VideoEditorProps) {
     setStatus("idle");
   };
 
+  const handleDownload = (url: string | null, filename: string) => {
+    if (!url) return;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
   const handleReset = async () => {
     if (sessionId) {
       try {
@@ -296,7 +306,6 @@ export default function VideoEditor({ videoUrl, onReset }: VideoEditorProps) {
 
   // Determine which video to show
   const displayedVideo = resultVideoUrl ?? previewVideoUrl ?? null;
-  const showOriginal = !displayedVideo;
 
   return (
     <div className={styles.editor}>
@@ -353,6 +362,12 @@ export default function VideoEditor({ videoUrl, onReset }: VideoEditorProps) {
             <>
               <button 
                 className={`${styles.btn} ${styles.btnSecondary}`} 
+                onClick={() => handleDownload(videoUrl, "original_video.mp4")}
+              >
+                ↓ Download Original
+              </button>
+              <button 
+                className={`${styles.btn} ${styles.btnSecondary}`} 
                 onClick={clearPoints}
                 disabled={points.length === 0}
               >
@@ -372,6 +387,12 @@ export default function VideoEditor({ videoUrl, onReset }: VideoEditorProps) {
             <>
               <button 
                 className={`${styles.btn} ${styles.btnSecondary}`} 
+                onClick={() => handleDownload(previewVideoUrl, "mask_preview.mp4")}
+              >
+                ↓ Download Preview
+              </button>
+              <button 
+                className={`${styles.btn} ${styles.btnSecondary}`} 
                 onClick={handleRetrySegment}
               >
                 ← Retry
@@ -386,9 +407,17 @@ export default function VideoEditor({ videoUrl, onReset }: VideoEditorProps) {
           )}
 
           {status === "done" && (
-            <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={handleReset}>
-              Start New Video
-            </button>
+            <>
+              <button 
+                className={`${styles.btn} ${styles.btnSecondary}`} 
+                onClick={() => handleDownload(resultVideoUrl, "erased_result.mp4")}
+              >
+                ↓ Download Result
+              </button>
+              <button className={`${styles.btn} ${styles.btnPrimary}`} onClick={handleReset}>
+                Start New Video
+              </button>
+            </>
           )}
         </div>
       </div>
